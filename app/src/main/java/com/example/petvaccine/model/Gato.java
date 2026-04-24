@@ -2,12 +2,12 @@ package com.example.petvaccine.model;
 
 public class Gato extends Animal {
 
-    public Gato(int id, String nome, String data) {
-        super(id, nome, data);
+    public Gato(String nome, String vacina, String data) {
+        super(nome, vacina, data);
     }
 
     @Override
     public String calcularImpacto() {
-        return "Vacina felina evita doenças como leucemia felina.";
+        return "Vacinação de gatos previne doenças felinas.";
     }
 }

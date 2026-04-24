@@ -1,28 +1,47 @@
 package com.example.petvaccine.model;
 
-public abstract class Animal {
+import java.io.Serializable;
 
-    private int id;
+public class Animal implements Serializable {
+
     private String nome;
+    private String vacina;
     private String data;
 
-    public Animal(int id, String nome, String data) {
-        this.id = id;
-        this.nome = nome;
-        this.data = data;
+    public Animal() {
     }
 
-    public int getId() {
-        return id;
+    public Animal(String nome, String vacina, String data) {
+        this.nome = nome;
+        this.vacina = vacina;
+        this.data = data;
     }
 
     public String getNome() {
         return nome;
     }
 
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getVacina() {
+        return vacina;
+    }
+
+    public void setVacina(String vacina) {
+        this.vacina = vacina;
+    }
+
     public String getData() {
         return data;
     }
 
-    public abstract String calcularImpacto();
+    public String calcularImpacto() {
+        return "";
+    }
+
+    public void setData(String data) {
+        this.data = data;
+    }
 }

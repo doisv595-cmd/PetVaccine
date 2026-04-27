@@ -1,10 +1,12 @@
-package com.example.petvaccine;
+package com.example.petvaccine.view;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.petvaccine.R;
 
 public class ConsentimentoActivity extends AppCompatActivity {
 
@@ -19,13 +21,11 @@ public class ConsentimentoActivity extends AppCompatActivity {
         btnRecusar = findViewById(R.id.btnRecusar);
 
         btnAceitar.setOnClickListener(v -> {
-            Intent intent = new Intent(ConsentimentoActivity.this, MainActivity.class);
+            Intent intent = new Intent(this, CadastroActivity.class);
             startActivity(intent);
             finish();
         });
 
-        btnRecusar.setOnClickListener(v -> {
-            finish(); // fecha o app
-        });
+        btnRecusar.setOnClickListener(v -> finish());
     }
 }

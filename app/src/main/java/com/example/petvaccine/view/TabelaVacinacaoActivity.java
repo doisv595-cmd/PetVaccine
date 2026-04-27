@@ -1,7 +1,9 @@
-package com.example.petvaccine;
+package com.example.petvaccine.view;
 
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.petvaccine.R;
 
 public class TabelaVacinacaoActivity extends AppCompatActivity {
 

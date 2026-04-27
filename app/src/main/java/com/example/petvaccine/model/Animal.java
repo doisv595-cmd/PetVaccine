@@ -3,45 +3,23 @@ package com.example.petvaccine.model;
 import java.io.Serializable;
 
 public class Animal implements Serializable {
-
+    // 1. Variáveis privadas (o "cadeado")
     private String nome;
+    private String tipo;
     private String vacina;
     private String data;
 
-    public Animal() {
-    }
-
-    public Animal(String nome, String vacina, String data) {
+    // 2. Construtor (como você cria o animal)
+    public Animal(String nome, String tipo, String vacina, String data) {
         this.nome = nome;
+        this.tipo = tipo;
         this.vacina = vacina;
         this.data = data;
     }
 
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getVacina() {
-        return vacina;
-    }
-
-    public void setVacina(String vacina) {
-        this.vacina = vacina;
-    }
-
-    public String getData() {
-        return data;
-    }
-
-    public String calcularImpacto() {
-        return "";
-    }
-
-    public void setData(String data) {
-        this.data = data;
-    }
+    // 3. GETTERS (as "chaves" para ler os dados - OBRIGATÓRIO)
+    public String getNome() { return nome; }
+    public String getEspecie() { return tipo; } // Usaremos getEspecie para o Adapter e Detalhe
+    public String getVacina() { return vacina; }
+    public String getData() { return data; }
 }

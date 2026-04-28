@@ -27,17 +27,8 @@
             android:exported="false" />
 
         <activity
-            android:name=".view.ListaAnimaisActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".view.DetalheActivity"
-            android:exported="false"
-            android:parentActivityName=".view.ListaAnimaisActivity">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value=".view.ListaAnimaisActivity" />
-        </activity>
+            android:exported="false" />
 
     </application>
 

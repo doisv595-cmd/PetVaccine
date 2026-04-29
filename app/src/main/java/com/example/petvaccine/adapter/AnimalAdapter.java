@@ -1,4 +1,4 @@
-package com.example.petvaccine.model;
+package com.example.petvaccine.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -7,20 +7,20 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.petvaccine.R;
+import com.example.petvaccine.model.Animal;
 import java.util.List;
 
 public class AnimalAdapter extends RecyclerView.Adapter<AnimalAdapter.MyViewHolder> {
 
-    private List<Animal> listaAnimais;
+    private List<Animal> lista;
 
     public AnimalAdapter(List<Animal> lista) {
-        this.listaAnimais = lista;
+        this.lista = lista;
     }
 
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Agora ele vai encontrar o arquivo que você acabou de criar!
         View itemLista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.adapter_lista_animal, parent, false);
         return new MyViewHolder(itemLista);
@@ -28,24 +28,25 @@ public class AnimalAdapter extends RecyclerView.Adapter<AnimalAdapter.MyViewHold
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-        Animal animal = listaAnimais.get(position);
-        holder.txtNome.setText(animal.getNome());
-        holder.txtEspecie.setText(animal.getEspecie());
+        Animal animal = lista.get(position);
+        holder.nome.setText(animal.getNome());
+        holder.especie.setText(animal.getVacina());
+        holder.emoji.setText(animal.getEmoji());
     }
 
     @Override
     public int getItemCount() {
-        return listaAnimais.size();
+        return lista != null ? lista.size() : 0;
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-        TextView txtNome, txtEspecie;
+        TextView nome, especie, emoji;
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
-            // Estes nomes txtNomeAdapter e txtEspecieAdapter estão no XML novo!
-            txtNome = itemView.findViewById(R.id.txtNomeAdapter);
-            txtEspecie = itemView.findViewById(R.id.txtEspecieAdapter);
+            nome = itemView.findViewById(R.id.txtNomeAdapter);
+            especie = itemView.findViewById(R.id.txtEspecieAdapter);
+            emoji = itemView.findViewById(R.id.txtEmojiAdapter);
         }
     }
 }

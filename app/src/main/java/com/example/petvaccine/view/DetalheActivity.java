@@ -8,34 +8,43 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.petvaccine.R;
 import com.example.petvaccine.model.Animal;
 
+import java.io.Serializable;
+
 public class DetalheActivity extends AppCompatActivity {
+
+    private TextView txtNomeDetalhe;
+    private Button btnVoltar;
+    private Animal animal;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detalhes);
 
-        TextView txtNomeDetalhe = findViewById(R.id.txtNomeDetalhe);
-        Button btnVoltar = findViewById(R.id.btnVoltar);
+        txtNomeDetalhe = findViewById(R.id.txtNomeDetalhe);
+        btnVoltar = findViewById(R.id.btnVoltar);
 
-        Animal animal = null;
-
-        // Recuperação segura do objeto enviado pela Intent
+        // Recuperação moderna de objetos Serializáveis
         if (getIntent() != null && getIntent().hasExtra("animal")) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                // Forma nova (Android 13+)
                 animal = getIntent().getSerializableExtra("animal", Animal.class);
             } else {
-                animal = (Animal) getIntent().getSerializableExtra("animal");
+                // Forma antiga (mantida para compatibilidade com celulares velhos)
+                @SuppressWarnings("deprecation")
+                Serializable serializable = getIntent().getSerializableExtra("animal");
+                if (serializable instanceof Animal) {
+                    animal = (Animal) serializable;
+                }
             }
         }
 
         if (animal != null) {
-            // USANDO OS GETTERS PARA EVITAR O ERRO DE "PRIVATE ACCESS"
-            txtNomeDetalhe.setText(
-                    "🐶 Pet: " + animal.getNome() + " (" + animal.getEspecie() + ")\n" +
-                            "💉 Vacina: " + animal.getVacina() + "\n" +
-                            "📅 Data: " + animal.getData()
-            );
+            String informacoes = animal.getEmoji() + " Pet: " + animal.getNome() +
+                    " (" + animal.getEspecie() + ")\n" +
+                    "💉 Vacina: " + animal.getVacina() + "\n" +
+                    "📅 Data: " + animal.getData();
+            txtNomeDetalhe.setText(informacoes);
         }
 
         btnVoltar.setOnClickListener(v -> finish());

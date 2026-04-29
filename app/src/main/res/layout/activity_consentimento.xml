@@ -1,39 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:padding="24dp"
-    android:gravity="center">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
-    <TextView
+    <CheckBox
+        android:id="@+id/checkTermos"
+        android:text="Eu aceito os termos"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="🔒 Sua Privacidade Importa"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="20dp"/>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Este aplicativo utiliza apenas dados armazenados localmente no seu dispositivo.\n\nNenhuma informação é enviada para servidores externos ou compartilhada com terceiros.\n\nSeus dados são usados exclusivamente para melhorar sua experiência dentro do app."
-        android:textSize="16sp"
-        android:gravity="center"
-        android:layout_marginBottom="30dp"/>
+        android:layout_height="wrap_content"/>
 
     <Button
-        android:id="@+id/btnAceitar"
+        android:text="Aceitar"
+        android:onClick="aceitarTermos"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Aceitar e continuar"/>
-
-    <Button
-        android:id="@+id/btnRecusar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Recusar"
-        android:layout_marginTop="10dp"/>
-
+        android:layout_height="wrap_content"/>
 </LinearLayout>

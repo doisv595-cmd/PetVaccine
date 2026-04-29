@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.petvaccine">
 
     <application
         android:allowBackup="true"
@@ -23,11 +24,27 @@
         </activity>
 
         <activity
+            android:name=".view.ListaAnimaisActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".view.CadastroActivity"
             android:exported="false" />
 
         <activity
+            android:name=".view.CartaoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".view.ConsentimentoActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".view.DetalheActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".view.TabelaVacinacaoActivity"
             android:exported="false" />
 
     </application>

@@ -4,33 +4,35 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="20dp"
-    android:gravity="center_horizontal">
+    android:gravity="center_horizontal"
+    android:background="#FFFFFF">
 
     <TextView
+        android:id="@+id/txtTituloDetalhe"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Detalhes do Pet"
         android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="@android:color/black"
+        android:textColor="#6200EE"
         android:layout_marginBottom="30dp" />
 
     <TextView
         android:id="@+id/txtNomeDetalhe"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Informações carregarão aqui..."
         android:textSize="18sp"
+        android:textColor="#333333"
         android:lineSpacingExtra="8dp"
-        android:textAlignment="center"
-        android:textColor="@android:color/darker_gray" />
+        android:text="Informações aparecerão aqui" />
 
     <Button
         android:id="@+id/btnVoltar"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
-        android:text="Voltar para Lista"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+        android:text="VOLTAR"
+        android:backgroundTint="#6200EE"
+        android:layout_marginTop="30dp"
+        android:textColor="#FFFFFF" />
 
 </LinearLayout>
